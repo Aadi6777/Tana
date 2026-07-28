@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taana — Handloom, Reimagined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-deep:#202C4C;
+    --indigo:#33477A;
+    --madder:#9C3B2E;
+    --turmeric:#C88A2A;
+    --cotton:#EFE8D8;
+    --charcoal:#241F1B;
+    --cream:#F7F2E7;
+    --line: rgba(36,31,27,0.14);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:700; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,242,231,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:78px; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand svg{ width:42px; height:42px; }
+  .brand span{ font-family:'Fraunces', serif; font-weight:700; font-size:1.5rem; letter-spacing:0.02em; }
+  nav ul{ list-style:none; display:flex; gap:34px; }
+  nav ul a{ font-size:0.92rem; letter-spacing:0.02em; position:relative; padding-bottom:4px; }
+  nav ul a::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--madder); transform:scaleX(0); transition:transform .25s ease; }
+  nav ul a:hover::after{ transform:scaleX(1); }
+  .nav-right{ display:flex; align-items:center; gap:22px; }
+  .cart-btn{ position:relative; display:flex; align-items:center; gap:8px; font-size:0.9rem; }
+  .cart-count{
+    background:var(--madder); color:var(--cream); font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem; min-width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; padding:0 3px;
+  }
+  .menu-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; padding:96px 0 80px; overflow:hidden; }
+  .hero-threads{ position:absolute; inset:0; opacity:0.16; z-index:0; }
+  .hero-inner{ position:relative; z-index:1; max-width:760px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.18em;
+    font-size:0.72rem; color:var(--madder); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--madder); display:inline-block; }
+  .hero h1{ font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:1.02; margin-bottom:26px; }
+  .hero h1 em{ font-style:italic; color:var(--indigo); }
+  .hero p{ font-size:1.1rem; max-width:520px; color:#4a433c; margin-bottom:38px; }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px; background:var(--indigo-deep); color:var(--cream);
+    padding:15px 30px; font-size:0.92rem; letter-spacing:0.02em; border-radius:var(--radius);
+    transition:background .2s ease;
+  }
+  .btn-primary:hover{ background:var(--madder); }
+  .btn-primary svg{ width:16px; height:16px; transition:transform .2s ease; }
+  .btn-primary:hover svg{ transform:translateX(4px); }
+
+  /* ---------- Craft strip ---------- */
+  .craft{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#eae2cf; }
+  .craft-grid{ display:grid; grid-template-columns:repeat(3,1fr); }
+  .craft-item{ padding:44px 36px; border-left:1px solid var(--line); }
+  .craft-item:first-child{ border-left:none; }
+  .craft-swatch{ width:34px; height:34px; border-radius:50%; margin-bottom:20px; }
+  .craft-item h3{ font-size:1.15rem; margin-bottom:10px; }
+  .craft-item p{ font-size:0.9rem; color:#5a5248; }
+
+  /* ---------- Shop ---------- */
+  .shop{ padding:96px 0 60px; }
+  .shop-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8px; flex-wrap:wrap; gap:24px; }
+  .shop-head h2{ font-size:2.4rem; }
+  .filters{ display:flex; gap:6px; background:#e7ded0; padding:5px; border-radius:99px; }
+  .filters button{
+    padding:9px 18px; font-size:0.85rem; border-radius:99px; color:#5a5248; transition:all .2s ease;
+  }
+  .filters button.active{ background:var(--charcoal); color:var(--cream); }
+  .shop-sub{ color:#6b6357; font-size:0.95rem; margin-bottom:48px; max-width:520px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(255px,1fr)); gap:28px; }
+  .card{
+    background:var(--cream); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(36,31,27,0.12); }
+  .card-art{
+    aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .card-art svg{ width:58%; height:58%; }
+  .dye-tag{
+    position:absolute; top:12px; left:12px; font-family:'IBM Plex Mono',monospace; font-size:0.62rem;
+    letter-spacing:0.06em; text-transform:uppercase; background:rgba(247,242,231,0.85); padding:4px 8px; border-radius:99px;
+  }
+  .card-body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card-cat{ font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:#8a8175; }
+  .card-name{ font-family:'Fraunces', serif; font-weight:600; font-size:1.08rem; }
+  .card-bottom{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding-top:12px; }
+  .price{ font-family:'IBM Plex Mono', monospace; font-size:1rem; font-weight:500; }
+  .add-btn{
+    font-size:0.78rem; letter-spacing:0.03em; border:1px solid var(--charcoal); padding:8px 14px; border-radius:99px;
+    transition:all .2s ease;
+  }
+  .add-btn:hover{ background:var(--charcoal); color:var(--cream); }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--indigo-deep); color:var(--cream); padding:70px 0 30px; margin-top:80px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+  footer h3{ font-size:1.6rem; margin-bottom:16px; }
+  footer p{ color:#c7cadd; font-size:0.92rem; max-width:340px; }
+  .foot-col h4{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px; color:#9aa0c0; }
+  .foot-col a{ display:block; font-size:0.92rem; color:#e3e5f0; margin-bottom:10px; opacity:0.9; }
+  .foot-col a:hover{ opacity:1; text-decoration:underline; }
+  .foot-bottom{ border-top:1px solid rgba(255,255,255,0.14); padding-top:22px; display:flex; justify-content:space-between; font-size:0.78rem; color:#9aa0c0; flex-wrap:wrap; gap:10px; }
+
+  /* ---------- Cart Drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(36,31,27,0.4); opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:98;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:92vw; background:var(--cream);
+    z-index:99; transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex; flex-direction:column; box-shadow:-10px 0 30px rgba(0,0,0,0.15);
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; justify-content:space-between; align-items:center; padding:24px 24px 18px; border-bottom:1px solid var(--line); }
+  .drawer-head h3{ font-size:1.3rem; }
+  .drawer-close{ font-size:1.4rem; line-height:1; }
+  .drawer-items{ flex:1; overflow-y:auto; padding:10px 24px; }
+  .drawer-empty{ padding:40px 0; text-align:center; color:#8a8175; font-size:0.92rem; }
+  .drawer-item{ display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .drawer-item .thumb{ width:56px; height:56px; border-radius:var(--radius); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .drawer-item .thumb svg{ width:60%; height:60%; }
+  .di-info{ flex:1; }
+  .di-info .name{ font-size:0.92rem; font-weight:600; margin-bottom:4px; }
+  .di-info .cat{ font-size:0.7rem; color:#8a8175; text-transform:uppercase; letter-spacing:0.06em; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-row button{ width:22px; height:22px; border:1px solid var(--line); border-radius:50%; font-size:0.85rem; display:flex; align-items:center; justify-content:center; }
+  .qty-row .qty-num{ font-family:'IBM Plex Mono',monospace; font-size:0.85rem; min-width:16px; text-align:center; }
+  .di-price{ text-align:right; }
+  .di-price .p{ font-family:'IBM Plex Mono',monospace; font-size:0.9rem; }
+  .di-price .remove{ font-size:0.7rem; color:var(--madder); margin-top:8px; text-decoration:underline; }
+  .drawer-foot{ padding:20px 24px 28px; border-top:1px solid var(--line); }
+  .subtotal-row{ display:flex; justify-content:space-between; font-size:0.95rem; margin-bottom:16px; }
+  .subtotal-row .val{ font-family:'IBM Plex Mono',monospace; font-weight:500; }
+  .checkout-btn{ width:100%; background:var(--charcoal); color:var(--cream); padding:15px; border-radius:var(--radius); font-size:0.92rem; letter-spacing:0.02em; }
+  .checkout-btn:hover{ background:var(--madder); }
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); z-index:120;
+    background:var(--charcoal); color:var(--cream); padding:12px 22px; border-radius:99px; font-size:0.85rem;
+    opacity:0; transition:all .3s ease; pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:860px){
+    nav ul{ display:none; }
+    .craft-grid{ grid-template-columns:1fr; }
+    .craft-item{ border-left:none; border-top:1px solid var(--line); }
+    .craft-item:first-child{ border-top:none; }
+    .foot-grid{ grid-template-columns:1fr; gap:32px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 60 60" fill="none">
+        <path d="M8 8 L52 52 M52 8 L8 52" stroke="#202C4C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8 20 H52 M8 40 H52" stroke="#9C3B2E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8 V52 M40 8 V52" stroke="#C88A2A" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="30" cy="30" r="27" stroke="#241F1B" stroke-width="1.2" opacity="0.35"/>
+      </svg>
+      <span>Taana</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#craft-story">Our Craft</a></li>
+        <li><a href="#footer-about">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartOpenBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241F1B" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        Bag <span class="cart-count mono" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-threads" viewBox="0 0 1180 500" preserveAspectRatio="none">
+    <g stroke="#33477A" stroke-width="1">
+      <line x1="0" y1="60" x2="1180" y2="60"/><line x1="0" y1="120" x2="1180" y2="120"/>
+      <line x1="0" y1="180" x2="1180" y2="180"/><line x1="0" y1="240" x2="1180" y2="240"/>
+      <line x1="0" y1="300" x2="1180" y2="300"/><line x1="0" y1="360" x2="1180" y2="360"/>
+      <line x1="0" y1="420" x2="1180" y2="420"/>
+    </g>
+    <g stroke="#9C3B2E" stroke-width="1">
+      <line x1="80" y1="0" x2="80" y2="500"/><line x1="220" y1="0" x2="220" y2="500"/>
+      <line x1="360" y1="0" x2="360" y2="500"/><line x1="500" y1="0" x2="500" y2="500"/>
+      <line x1="640" y1="0" x2="640" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/>
+      <line x1="920" y1="0" x2="920" y2="500"/><line x1="1060" y1="0" x2="1060" y2="500"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Handloom &middot; Made in India</div>
+    <h1>Every thread<br>knows its <em>maker.</em></h1>
+    <p>Taana works directly with handloom clusters across India — indigo vats in Bengal, ajrakh blocks in Kutch, ikat looms in Pochampally — to make clothing that carries the hand of the person who wove it.</p>
+    <a href="#shop" class="btn-primary">Explore the collection
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="craft" id="craft-story">
+  <div class="wrap craft-grid">
+    <div class="craft-item">
+      <div class="craft-swatch" style="background:var(--indigo)"></div>
+      <h3>Indigo, from the vat</h3>
+      <p>Fermented over weeks in clay vats, our indigo is dipped by hand — no two lengths of cloth dry to quite the same blue.</p>
+    </div>
+    <div class="craft-item">
+      <div class="craft-swatch" style="background:var(--madder)"></div>
+      <h3>Madder root, boiled slow</h3>
+      <p>The red in our block prints comes from madder root simmered with cotton mordant — a dye older than most languages still spoken.</p>
+    </div>
+    <div class="craft-item">
+      <div class="craft-swatch" style="background:var(--turmeric)"></div>
+      <h3>Turmeric, straight from the kitchen</h3>
+      <p>Our yellows are dyed with the same turmeric that goes into the dyer's own cooking — nothing synthetic touches the fabric.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shop wrap" id="shop">
+  <div class="shop-head">
+    <h2>The Collection</h2>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="men">Men</button>
+      <button data-filter="women">Women</button>
+      <button data-filter="accessories">Accessories</button>
+    </div>
+  </div>
+  <p class="shop-sub">Prices in Indian Rupees (₹), inclusive of taxes. Each piece is dyed and woven to order in small batches.</p>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<footer id="footer-about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Taana</h3>
+        <p>Taana — Hindi for "warp," the fixed thread a weaver builds everything else across. We work with under 40 weaving and dyeing families, and we name them on every product tag.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a href="#shop">Men</a>
+        <a href="#shop">Women</a>
+        <a href="#shop">Accessories</a>
+        <a href="#shop">New Arrivals</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a href="#">Size Guide</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Care Instructions</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Taana Handloom Pvt. Ltd. All prices in INR.</span>
+      <span>Woven in India, worn everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="drawerClose">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="drawer-empty">Your bag is empty — go find a thread you like.</div>
+  </div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span class="val mono" id="subtotalVal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Garment icon library (line art, currentColor) ---------- */
+const icons = {
+  kurta: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 12 L30 24 L18 30 L14 46 L24 50 L28 40 L28 88 L72 88 L72 40 L76 50 L86 46 L82 30 L70 24 L62 12 Z"/><path d="M38 12 Q50 22 62 12"/></svg>`,
+  shirt: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M36 14 L20 22 L12 38 L24 44 L28 34 L28 90 L72 90 L72 34 L76 44 L88 38 L80 22 L64 14 L58 20 L42 20 Z"/><path d="M42 20 Q50 30 58 20"/><line x1="50" y1="34" x2="50" y2="88"/></svg>`,
+  jacket: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 14 L22 24 L14 42 L24 48 L28 36 L28 90 L48 90 L48 30 L52 30 L52 90 L72 90 L72 36 L76 48 L86 42 L78 24 L60 14 L50 26 Z"/></svg>`,
+  trousers: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12 H70 L74 90 L58 90 L52 40 L48 40 L42 90 L26 90 Z"/><line x1="30" y1="24" x2="70" y2="24"/></svg>`,
+  saree: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 10 Q20 40 26 90 L74 90 Q80 40 70 10"/><path d="M30 10 Q50 26 70 10"/><path d="M40 30 Q60 20 74 46 L64 90"/></svg>`,
+  dress: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12 L30 22 L34 34 L24 90 L76 90 L66 34 L70 22 L60 12 Z"/><path d="M40 12 Q50 24 60 12"/></svg>`,
+  anarkali: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 10 L28 22 L32 30 L20 92 Q50 100 80 92 L68 30 L72 22 L62 10 Z"/><path d="M38 10 Q50 22 62 10"/><path d="M28 55 Q50 62 72 55"/></svg>`,
+  kurti: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 12 L28 22 L18 28 L14 44 L24 48 L28 38 L26 90 L74 90 L72 38 L76 48 L86 44 L82 28 L72 22 L62 12 Z"/><path d="M38 12 Q50 24 62 12"/></svg>`,
+  stole: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 Q50 10 90 30 Q80 50 88 70 Q50 90 12 70 Q20 50 10 30 Z"/><line x1="20" y1="34" x2="80" y2="34"/><line x1="18" y1="66" x2="82" y2="66"/></svg>`,
+  bag: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 40 H74 L80 88 H20 Z"/><path d="M36 40 V28 A14 14 0 0 1 64 28 V40"/></svg>`,
+  dupatta: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20 Q50 44 86 20 Q78 55 86 84 Q50 64 14 84 Q22 55 14 20 Z"/></svg>`,
+  necklace: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24 Q50 60 80 24"/><circle cx="50" cy="66" r="8"/></svg>`,
+  earring: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="26" r="8"/><path d="M50 34 Q50 50 42 58 Q34 66 42 74 Q50 82 50 66"/></svg>`
+};
+
+const dyeColors = { indigo:"#33477A", madder:"#9C3B2E", turmeric:"#C88A2A" };
+
+/* ---------- Product data ---------- */
+const products = [
+  { id:1,  name:"Indigo Handloom Kurta",        cat:"men",         dye:"indigo",   icon:"kurta",     price:2499 },
+  { id:2,  name:"Madder Dyed Cotton Shirt",      cat:"men",         dye:"madder",   icon:"shirt",     price:1899 },
+  { id:3,  name:"Charcoal Linen Nehru Jacket",   cat:"men",         dye:"indigo",   icon:"jacket",    price:3999 },
+  { id:4,  name:"Ajrakh Block-Print Shirt",      cat:"men",         dye:"turmeric", icon:"shirt",     price:2199 },
+  { id:5,  name:"Handwoven Cotton Trousers",     cat:"men",         dye:"indigo",   icon:"trousers",  price:1799 },
+  { id:6,  name:"Turmeric Silk Saree",           cat:"women",       dye:"turmeric", icon:"saree",     price:4999 },
+  { id:7,  name:"Indigo Ajrakh Print Dress",     cat:"women",       dye:"indigo",   icon:"dress",     price:3299 },
+  { id:8,  name:"Madder Red Handloom Kurti",     cat:"women",       dye:"madder",   icon:"kurti",     price:1999 },
+  { id:9,  name:"Block-Print Cotton Anarkali",   cat:"women",       dye:"turmeric", icon:"anarkali",  price:2799 },
+  { id:10, name:"Handloom Cotton Saree",         cat:"women",       dye:"indigo",   icon:"saree",     price:2999 },
+  { id:11, name:"Handwoven Cotton Stole",        cat:"accessories", dye:"madder",   icon:"stole",     price:899  },
+  { id:12, name:"Indigo Dyed Canvas Tote",       cat:"accessories", dye:"indigo",   icon:"bag",       price:1299 },
+  { id:13, name:"Ajrakh Block-Print Dupatta",    cat:"accessories", dye:"turmeric", icon:"dupatta",   price:1099 },
+  { id:14, name:"Terracotta Bead Necklace",      cat:"accessories", dye:"madder",   icon:"necklace",  price:749  },
+  { id:15, name:"Handcast Brass Jhumka Earrings",cat:"accessories", dye:"turmeric", icon:"earring",   price:649  }
+];
+
+const catLabel = { men:"Men", women:"Women", accessories:"Accessories" };
+const fmtINR = n => "₹" + n.toLocaleString('en-IN');
+
+const grid = document.getElementById('productGrid');
+function renderGrid(filter){
+  grid.innerHTML = "";
+  const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  list.forEach(p => {
+    const color = dyeColors[p.dye];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-art" style="background:${color}1a; color:${color};">
+        <span class="dye-tag">${p.dye}</span>
+        ${icons[p.icon]}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${catLabel[p.cat]}</span>
+        <span class="card-name">${p.name}</span>
+        <div class="card-bottom">
+          <span class="price">${fmtINR(p.price)}</span>
+          <button class="add-btn" data-id="${p.id}">Add to bag</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+renderGrid('all');
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid(btn.dataset.filter);
+});
+
+/* ---------- Cart state (in-memory only) ---------- */
+let cart = [];
+
+function addToCart(id){
+  const product = products.find(p => p.id === Number(id));
+  const existing = cart.find(c => c.id === product.id);
+  if(existing){ existing.qty += 1; } else { cart.push({ ...product, qty:1 }); }
+  renderCart();
+  showToast(`${product.name} added to bag`);
+}
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if(btn) addToCart(btn.dataset.id);
+});
+
+function renderCart(){
+  const itemsEl = document.getElementById('drawerItems');
+  const countEl = document.getElementById('cartCount');
+  const subtotalEl = document.getElementById('subtotalVal');
+  const totalQty = cart.reduce((s,c) => s + c.qty, 0);
+  countEl.textContent = totalQty;
+
+  if(cart.length === 0){
+    itemsEl.innerHTML = `<div class="drawer-empty">Your bag is empty — go find a thread you like.</div>`;
+    subtotalEl.textContent = fmtINR(0);
+    return;
+  }
+
+  itemsEl.innerHTML = cart.map(c => {
+    const color = dyeColors[c.dye];
+    return `
+    <div class="drawer-item" data-id="${c.id}">
+      <div class="thumb" style="background:${color}1a; color:${color};">${icons[c.icon]}</div>
+      <div class="di-info">
+        <div class="name">${c.name}</div>
+        <div class="cat">${catLabel[c.cat]}</div>
+        <div class="qty-row">
+          <button class="qty-dec">–</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-inc">+</button>
+        </div>
+      </div>
+      <div class="di-price">
+        <div class="p mono">${fmtINR(c.price * c.qty)}</div>
+        <div class="remove">Remove</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  subtotalEl.textContent = fmtINR(subtotal);
+}
+
+document.getElementById('drawerItems').addEventListener('click', e => {
+  const row = e.target.closest('.drawer-item');
+  if(!row) return;
+  const id = Number(row.dataset.id);
+  const item = cart.find(c => c.id === id);
+  if(e.target.classList.contains('qty-inc')) item.qty += 1;
+  if(e.target.classList.contains('qty-dec')) item.qty = Math.max(1, item.qty - 1);
+  if(e.target.classList.contains('remove')) cart = cart.filter(c => c.id !== id);
+  renderCart();
+});
+
+/* ---------- Drawer open/close ---------- */
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+document.getElementById('cartOpenBtn').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if(cart.length === 0){ showToast("Your bag is empty"); return; }
+  showToast("Checkout is a demo — no payment was taken");
+});
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
